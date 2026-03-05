@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POC Analytics - Fabric Integration</title>
+
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J282354PPR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-J282354PPR');
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #003366 0%, #006699 50%, #0099cc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .container {
+            max-width: 800px;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        .cards {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px 25px;
+            flex: 1;
+            min-width: 220px;
+            max-width: 250px;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { font-size: 1.3em; margin-bottom: 10px; }
+        .card p { font-size: 0.95em; opacity: 0.85; line-height: 1.5; }
+        .card .icon { font-size: 2.5em; margin-bottom: 15px; }
+        .cta {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 40px;
+            background: #ff9800;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .cta:hover { background: #e68a00; }
+        .footer {
+            margin-top: 50px;
+            opacity: 0.6;
+            font-size: 0.85em;
+        }
+        .stats {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat .number { font-size: 2.5em; font-weight: bold; }
+        .stat .label { font-size: 0.9em; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>POC Analytics en Fabric</h1>
+        <p class="subtitle">Integracion de Google Analytics y Mailchimp en Microsoft Fabric</p>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="number">2</div>
+                <div class="label">Fuentes conectadas</div>
+            </div>
+            <div class="stat">
+                <div class="number">1</div>
+                <div class="label">Lakehouse</div>
+            </div>
+            <div class="stat">
+                <div class="number">4</div>
+                <div class="label">Campanas enviadas</div>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">&#128202;</div>
+                <h3>Google Analytics</h3>
+                <p>Trafico web, usuarios, sesiones y conversiones conectados via conector nativo.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#9993;</div>
+                <h3>Mailchimp</h3>
+                <p>Campanas de email, aperturas, clicks y suscriptores via API REST.</p>
+            </div>
+            <div class="card">
+                <div class="icon">&#9881;</div>
+                <h3>Fabric Lakehouse</h3>
+                <p>Datos centralizados en tablas Delta, listos para Power BI y SQL.</p>
+            </div>
+        </div>
+
+        <a href="https://app.fabric.microsoft.com" class="cta" id="btn-fabric">Ir a Microsoft Fabric</a>
+
+        <p class="footer">POC Analytics Integration | Preparado para Balantia</p>
+    </div>
+
+    <script>
+        // Track button click as GA4 event
+        document.getElementById('btn-fabric').addEventListener('click', function() {
+            gtag('event', 'cta_click', {
+                event_category: 'engagement',
+                event_label: 'fabric_button'
+            });
+        });
+    </script>
+</body>
+</html>
